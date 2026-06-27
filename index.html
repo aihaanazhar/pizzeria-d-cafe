@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzeria D Cafe — Rabwah's Real Fast Food</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0E0E0E;
+    --charcoal: #1A1A1A;
+    --red: #D4220C;
+    --orange: #E8621A;
+    --gold: #C9A84C;
+    --cream: #FFF5E6;
+    --gray: #8A8A8A;
+    --light: #F5F5F0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px;
+    background: linear-gradient(to bottom, rgba(14,14,14,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,245,230,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--cream) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--orange) !important; color: var(--cream) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 48px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(212,34,12,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(232,98,26,0.08) 0%, transparent 50%),
+                var(--black);
+  }
+
+  /* Pizza SVG background decoration */
+  .hero-pizza-art {
+    position: absolute;
+    right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 680px; height: 680px;
+    opacity: 0.12;
+    animation: slowspin 60s linear infinite;
+  }
+
+  @keyframes slowspin {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .hero-title .line-red { color: var(--red); }
+  .hero-title .line-orange { color: var(--orange); }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: rgba(255,245,230,0.55);
+    margin: 20px 0 40px;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--cream);
+    padding: 16px 36px;
+    border: none; border-radius: 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--orange); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    padding: 15px 36px;
+    border: 1px solid rgba(255,245,230,0.3);
+    border-radius: 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    margin-top: 64px;
+    display: flex; gap: 48px;
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--red);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-flex;
+    animation: ticker 28s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    padding: 0 40px;
+  }
+
+  .ticker-dot {
+    color: rgba(255,245,230,0.4);
+    padding: 0 4px;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 100px 48px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--charcoal);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .pizza-illustration {
+    width: 100%;
+    max-width: 460px;
+    display: block;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--red);
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+
+  .about-badge strong {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--cream);
+  }
+
+  .about-badge span {
+    font-size: 9px;
+    color: rgba(255,245,230,0.8);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .about-text p {
+    color: rgba(255,245,230,0.65);
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .about-perks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .perk {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px;
+    color: rgba(255,245,230,0.75);
+    font-weight: 500;
+  }
+
+  .perk-icon {
+    width: 32px; height: 32px;
+    background: rgba(212,34,12,0.15);
+    border: 1px solid rgba(212,34,12,0.3);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  /* MENU */
+  .menu { background: var(--black); }
+
+  .menu-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+    flex-wrap: wrap; gap: 24px;
+  }
+
+  .menu-tabs {
+    display: flex; gap: 0;
+    border: 1px solid rgba(255,245,230,0.12);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: rgba(255,245,230,0.5);
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-right: 1px solid rgba(255,245,230,0.12);
+  }
+
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn.active { background: var(--red); color: var(--cream); }
+  .tab-btn:hover:not(.active) { color: var(--cream); background: rgba(255,245,230,0.06); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .menu-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,245,230,0.07);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212,34,12,0.4);
+  }
+
+  .card-img {
+    width: 100%; aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px;
+    background: radial-gradient(circle at center, rgba(212,34,12,0.1), rgba(14,14,14,0.5));
+  }
+
+  .card-body { padding: 20px 24px; }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.12);
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    color: var(--cream);
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: rgba(255,245,230,0.5);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--red);
+    letter-spacing: 1px;
+  }
+
+  .card-popular {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px;
+    color: var(--orange);
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* SPECIALS BANNER */
+  .specials {
+    background: var(--red);
+    padding: 80px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .specials-text { max-width: 500px; }
+  .specials-text p {
+    font-size: 16px;
+    color: rgba(255,245,230,0.8);
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+
+  .specials .section-title { color: var(--cream); }
+  .specials .section-label { color: rgba(255,245,230,0.6); }
+
+  .specials-cards {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .special-card {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,245,230,0.2);
+    padding: 24px 28px;
+    border-radius: 4px;
+    min-width: 160px;
+    text-align: center;
+  }
+
+  .special-card .icon { font-size: 36px; margin-bottom: 10px; }
+  .special-card .name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--cream);
+  }
+  .special-card .note {
+    font-size: 11px;
+    color: rgba(255,245,230,0.6);
+    margin-top: 4px;
+  }
+
+  /* REVIEWS */
+  .reviews { background: var(--charcoal); }
+
+  .reviews-header { text-align: center; margin-bottom: 16px; }
+  .reviews-rating {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-bottom: 56px;
+  }
+
+  .stars { color: var(--gold); font-size: 22px; letter-spacing: 2px; }
+  .rating-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .rating-meta {
+    text-align: left;
+  }
+  .rating-meta strong {
+    display: block;
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 600;
+  }
+  .rating-meta span {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--black);
+    border: 1px solid rgba(255,245,230,0.07);
+    padding: 28px;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .review-quote {
+    font-size: 48px;
+    color: rgba(212,34,12,0.3);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .review-text {
+    font-size: 15px;
+    color: rgba(255,245,230,0.75);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .reviewer {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--cream);
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .reviewer-stars {
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  /* INFO */
+  .info {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .info-left {
+    padding: 100px 64px 100px 48px;
+    border-right: 1px solid rgba(255,245,230,0.08);
+  }
+
+  .info-right {
+    padding: 100px 48px 100px 64px;
+  }
+
+  .info-block { margin-bottom: 48px; }
+
+  .info-block h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .info-row {
+    display: flex; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,245,230,0.06);
+    font-size: 14px;
+  }
+
+  .info-row .label { color: var(--gray); }
+  .info-row .value { color: var(--cream); font-weight: 500; }
+  .info-row .value.open { color: #4CAF50; }
+  .info-row .value.closed { color: var(--red); }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,245,230,0.06);
+    font-size: 14px;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--gold); }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: rgba(212,34,12,0.12);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .social-links {
+    display: flex; gap: 12px;
+    margin-top: 24px;
+  }
+
+  .social-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255,245,230,0.15);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,245,230,0.7);
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .social-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .map-box {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,245,230,0.08);
+    border-radius: 4px;
+    padding: 32px;
+    text-align: center;
+    height: 220px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-box::before {
+    content: '📍';
+    font-size: 48px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .map-box p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .map-box strong {
+    display: block;
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #080808;
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    border-top: 1px solid rgba(255,245,230,0.07);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--cream);
+  }
+
+  .footer-logo span { color: var(--red); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .footer-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ORDER CTA */
+  .order-cta {
+    background: var(--charcoal);
+    padding: 80px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .order-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(212,34,12,0.12) 0%, transparent 70%);
+  }
+
+  .order-cta .section-title {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 24px;
+  }
+
+  .order-cta p {
+    position: relative;
+    font-size: 16px;
+    color: rgba(255,245,230,0.6);
+    max-width: 460px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  .cta-actions {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .phone-pill {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,245,230,0.05);
+    border: 1px solid rgba(255,245,230,0.12);
+    padding: 12px 24px;
+    border-radius: 2px;
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .phone-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .hero { padding: 0 24px; }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    .about-visual { max-width: 360px; }
+    .info { grid-template-columns: 1fr; }
+    .info-left { padding: 64px 24px; border-right: none; border-bottom: 1px solid rgba(255,245,230,0.08); }
+    .info-right { padding: 64px 24px; }
+    .specials { justify-content: center; text-align: center; }
+    .specials-text { text-align: left; }
+    footer { justify-content: center; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+
+  /* Menu tab content hide/show */
+  .menu-content { display: none; }
+  .menu-content.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">PIZZERIA <span>D</span> CAFE</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:03084382003" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Decorative pizza SVG -->
+  <svg class="hero-pizza-art" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="240" fill="#E8621A" opacity="0.6"/>
+    <circle cx="250" cy="250" r="200" fill="#D4220C" opacity="0.8"/>
+    <circle cx="250" cy="250" r="40" fill="#C9A84C"/>
+    <line x1="250" y1="10" x2="250" y2="490" stroke="#0E0E0E" stroke-width="3" opacity="0.3"/>
+    <line x1="10" y1="250" x2="490" y2="250" stroke="#0E0E0E" stroke-width="3" opacity="0.3"/>
+    <line x1="73" y1="73" x2="427" y2="427" stroke="#0E0E0E" stroke-width="3" opacity="0.3"/>
+    <line x1="427" y1="73" x2="73" y2="427" stroke="#0E0E0E" stroke-width="3" opacity="0.3"/>
+    <circle cx="170" cy="150" r="18" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="330" cy="160" r="14" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="200" cy="310" r="16" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="340" cy="290" r="20" fill="#C9A84C" opacity="0.6"/>
+    <circle cx="250" cy="200" r="12" fill="#FFF5E6" opacity="0.3"/>
+    <circle cx="155" cy="265" r="10" fill="#FFF5E6" opacity="0.3"/>
+    <circle cx="380" cy="230" r="15" fill="#FFF5E6" opacity="0.3"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Rabwah's Finest · Since Day One</div>
+    <h1 class="hero-title">
+      <span class="line-1">THE</span><br>
+      <span class="line-red">REAL</span><br>
+      <span class="line-orange">FAST</span><br>
+      <span class="line-1">FOOD</span>
+    </h1>
+    <p class="hero-subtitle">Premium pizza, burgers & wraps — crafted for those who know the difference.</p>
+    <div class="hero-actions">
+      <a href="tel:03084382003" class="btn-primary">📞 Order Now</a>
+      <a href="#menu" class="btn-outline">View Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">308+</div>
+        <div class="stat-label">Google Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3.9★</div>
+        <div class="stat-label">Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1PM–12AM</div>
+        <div class="stat-label">Open Daily</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">PIZZA BURGER</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">PERI PERI PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">MALAI BOTI PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ZINGER BURGER</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">LOADED FRIES</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">DYNAMITE PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CHICKEN WINGS</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">MY CRUST PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">KEBAB POPPER PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CREAMY TIKKA PIZZA</span><span class="ticker-dot">✦</span>
+    <!-- repeat for seamless loop -->
+    <span class="ticker-item">PIZZA BURGER</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">PERI PERI PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">MALAI BOTI PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ZINGER BURGER</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">LOADED FRIES</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">DYNAMITE PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CHICKEN WINGS</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">MY CRUST PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">KEBAB POPPER PIZZA</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CREAMY TIKKA PIZZA</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <svg class="pizza-illustration" viewBox="0 0 460 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Pizza slice large illustration -->
+      <ellipse cx="230" cy="360" rx="180" ry="24" fill="#0E0E0E" opacity="0.5"/>
+      <!-- Crust -->
+      <path d="M80 340 L230 60 L380 340 Z" fill="#C9783A"/>
+      <!-- Sauce -->
+      <path d="M105 310 L230 100 L355 310 Z" fill="#D4220C"/>
+      <!-- Cheese -->
+      <path d="M125 295 L230 128 L335 295 Z" fill="#F5C842"/>
+      <!-- Toppings -->
+      <circle cx="195" cy="220" r="14" fill="#8B1A1A"/>
+      <circle cx="265" cy="200" r="12" fill="#8B1A1A"/>
+      <circle cx="230" cy="255" r="10" fill="#8B1A1A"/>
+      <circle cx="175" cy="268" r="11" fill="#2D7A3A"/>
+      <circle cx="285" cy="252" r="13" fill="#2D7A3A"/>
+      <circle cx="215" cy="170" r="9" fill="#E8621A"/>
+      <circle cx="250" cy="175" r="8" fill="#E8621A"/>
+      <!-- Cheese strings -->
+      <path d="M155 295 Q 170 280 185 295" stroke="#F5C842" stroke-width="3" fill="none"/>
+      <path d="M290 290 Q 310 270 320 285" stroke="#F5C842" stroke-width="3" fill="none"/>
+      <!-- Crust highlight -->
+      <path d="M82 338 Q 230 320 378 338" stroke="rgba(255,245,230,0.15)" stroke-width="4" fill="none"/>
+    </svg>
+    <div class="about-badge">
+      <strong>#1</strong>
+      <span>In Town</span>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">THE FOUNDER<br>OF REAL<br>FAST FOOD</h2>
+    <p>Pizzeria D Cafe started with one mission: bring Rabwah a crafted fast food experience that doesn't cut corners. Every pizza is built with premium toppings. Every burger is stacked with intention. Every bite tells you the difference.</p>
+    <p>Dine in, take away, or get it delivered — we're here from 1 PM to midnight, seven days a week.</p>
+
+    <div class="about-perks">
+      <div class="perk">
+        <div class="perk-icon">🍕</div>
+        All You Can Eat
+      </div>
+      <div class="perk">
+        <div class="perk-icon">🚗</div>
+        Free Delivery
+      </div>
+      <div class="perk">
+        <div class="perk-icon">🌳</div>
+        Outdoor Seating
+      </div>
+      <div class="perk">
+        <div class="perk-icon">👶</div>
+        Kids' Menu
+      </div>
+      <div class="perk">
+        <div class="perk-icon">⚡</div>
+        Fast Service
+      </div>
+      <div class="perk">
+        <div class="perk-icon">📱</div>
+        WhatsApp Orders
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header">
+    <div>
+      <p class="section-label">What We Serve</p>
+      <h2 class="section-title">OUR MENU</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('pizzas', this)">Pizzas</button>
+      <button class="tab-btn" onclick="showTab('burgers', this)">Burgers</button>
+      <button class="tab-btn" onclick="showTab('sides', this)">Sides</button>
+    </div>
+  </div>
+
+  <!-- PIZZAS -->
+  <div class="menu-content active" id="pizzas">
+    <div class="menu-card">
+      <div class="card-img">🍕</div>
+      <div class="card-body">
+        <span class="card-tag">🔥 Most Popular</span>
+        <div class="card-name">Pizza Burger</div>
+        <div class="card-desc">A cult classic — the best of both worlds, right here in Rabwah. Juicy, saucy, and stacked.</div>
+        <div class="card-price">Rs 350 – 550</div>
+        <div class="card-popular">⚡ Bestseller</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🌶️</div>
+      <div class="card-body">
+        <span class="card-tag">⭐ Fan Favourite</span>
+        <div class="card-name">Peri Peri Pizza</div>
+        <div class="card-desc">Fiery, smoky, and impossibly addictive. Our peri peri chicken pizza is the one everyone's talking about.</div>
+        <div class="card-price">Rs 450 – 750</div>
+        <div class="card-popular">⚡ Top Rated</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🫙</div>
+      <div class="card-body">
+        <span class="card-tag">🔥 Popular</span>
+        <div class="card-name">Malai Boti Pizza</div>
+        <div class="card-desc">Tender malai boti chunks on a rich, creamy pizza base. A local favourite with every visit.</div>
+        <div class="card-price">Rs 500 – 850</div>
+        <div class="card-popular">⚡ Bestseller</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">💥</div>
+      <div class="card-body">
+        <span class="card-tag">New</span>
+        <div class="card-name">Dynamite Pizza</div>
+        <div class="card-desc">Bold flavours, punchy toppings. This one's for those who like their pizza loud.</div>
+        <div class="card-price">Rs 500 – 900</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🍢</div>
+      <div class="card-body">
+        <span class="card-tag">Signature</span>
+        <div class="card-name">Kebab Popper Pizza</div>
+        <div class="card-desc">Mini kebab poppers loaded on pizza — the mashup you didn't know you needed.</div>
+        <div class="card-price">Rs 550 – 900</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🫙</div>
+      <div class="card-body">
+        <span class="card-tag">Signature</span>
+        <div class="card-name">Creamy Tikka Pizza</div>
+        <div class="card-desc">Tikka marinated chicken in a velvety cream sauce. The richest pizza on our menu.</div>
+        <div class="card-price">Rs 550 – 950</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🍕</div>
+      <div class="card-body">
+        <span class="card-tag">Build Your Own</span>
+        <div class="card-name">My Crust Pizza</div>
+        <div class="card-desc">Your pizza, your rules. Pick your toppings and build the one that's yours.</div>
+        <div class="card-price">Rs 400 – 800</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BURGERS -->
+  <div class="menu-content" id="burgers">
+    <div class="menu-card">
+      <div class="card-img">🍔</div>
+      <div class="card-body">
+        <span class="card-tag">⭐ Top Notch</span>
+        <div class="card-name">Zinger Burger</div>
+        <div class="card-desc">Crispy fried chicken, tangy sauce, soft bun. Our zinger burgers are a cut above the rest.</div>
+        <div class="card-price">Rs 250 – 400</div>
+        <div class="card-popular">⚡ Must Try</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🥩</div>
+      <div class="card-body">
+        <span class="card-tag">🔥 Popular</span>
+        <div class="card-name">Pizza Burger</div>
+        <div class="card-desc">The signature mashup that put us on the map — pizza sauce, cheese, and a burger inside a bun.</div>
+        <div class="card-price">Rs 350 – 550</div>
+        <div class="card-popular">⚡ Bestseller</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDES -->
+  <div class="menu-content" id="sides">
+    <div class="menu-card">
+      <div class="card-img">🍟</div>
+      <div class="card-body">
+        <span class="card-tag">Fan Favourite</span>
+        <div class="card-name">Loaded Fries</div>
+        <div class="card-desc">Golden fries loaded with sauces, toppings, and all the good stuff. A full meal in a box.</div>
+        <div class="card-price">Rs 200 – 350</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🧄</div>
+      <div class="card-body">
+        <span class="card-tag">Classic</span>
+        <div class="card-name">Mayo Garlic Fries</div>
+        <div class="card-desc">Crispy fries drizzled with our house-made garlic mayo. Simple, addictive, iconic.</div>
+        <div class="card-price">Rs 180 – 300</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🫙</div>
+      <div class="card-body">
+        <span class="card-tag">Classic</span>
+        <div class="card-name">Mayo Fries</div>
+        <div class="card-desc">The go-to side. Fries + mayo. Perfected.</div>
+        <div class="card-price">Rs 150 – 250</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="card-img">🍗</div>
+      <div class="card-body">
+        <span class="card-tag">Popular</span>
+        <div class="card-name">Wings</div>
+        <div class="card-desc">Juicy chicken wings, tossed in your sauce of choice. Great with pizza, better alone.</div>
+        <div class="card-price">Rs 300 – 500</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS BANNER -->
+<div class="specials">
+  <div class="specials-text">
+    <p class="section-label">Why Dine With Us</p>
+    <h2 class="section-title">MORE THAN<br>JUST FOOD</h2>
+    <p>We're not just a restaurant — we're Rabwah's crafted fast food experience. From our cozy dine-in space to lightning-fast delivery, we've built something the whole city talks about.</p>
+  </div>
+  <div class="specials-cards">
+    <div class="special-card">
+      <div class="icon">🍕</div>
+      <div class="name">All You Can Eat</div>
+      <div class="note">Unlimited rounds</div>
+    </div>
+    <div class="special-card">
+      <div class="icon">🚗</div>
+      <div class="name">Free Delivery</div>
+      <div class="note">To your door</div>
+    </div>
+    <div class="special-card">
+      <div class="icon">🌳</div>
+      <div class="name">Outdoor Seats</div>
+      <div class="note">Fresh air dining</div>
+    </div>
+    <div class="special-card">
+      <div class="icon">👶</div>
+      <div class="name">Kids Menu</div>
+      <div class="note">For the little ones</div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <p class="section-label">What People Say</p>
+    <h2 class="section-title">CUSTOMER<br>REVIEWS</h2>
+  </div>
+  <div class="reviews-rating">
+    <div class="rating-num">3.9</div>
+    <div class="rating-meta">
+      <div class="stars">★★★★☆</div>
+      <strong>308 Google Reviews</strong>
+      <span>Chenab Nagar, Rabwah</span>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Awesome food in town — specially the pizza burgers and peri peri pizza. Nothing else comes close.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div>
+          <div class="reviewer-name">Adeel R.</div>
+          <div class="reviewer-stars">★★★★★ · Google Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">The food is very delicious. I can recommend the peri peri chicken pizza. The zinger burgers are top notch — seriously the best in town.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">S</div>
+        <div>
+          <div class="reviewer-name">Sara M.</div>
+          <div class="reviewer-stars">★★★★★ · Google Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Pizzeria D Cafe has a decent menu with great taste and good service. A go-to spot in Rabwah for anyone who loves real fast food.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">K</div>
+        <div>
+          <div class="reviewer-name">Kamran T.</div>
+          <div class="reviewer-stars">★★★★☆ · Google Review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<div class="order-cta">
+  <p class="section-label">Ready to Eat?</p>
+  <h2 class="section-title">ORDER IN<br>ONE CALL</h2>
+  <p>Call us, WhatsApp us, or just come in. We're open from 1 PM to midnight every day — and the food is always worth it.</p>
+  <div class="cta-actions">
+    <a href="tel:03084382003" class="btn-primary">📞 Call to Order</a>
+    <a href="https://wa.me/923084382003" class="phone-pill" target="_blank">💬 WhatsApp Us</a>
+  </div>
+</div>
+
+<!-- INFO / CONTACT -->
+<section class="info" id="contact">
+  <div class="info-left">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title" style="font-size:40px; margin-bottom:32px;">VISIT THE<br>CAFE</h2>
+
+    <div class="info-block">
+      <h3>Opening Hours</h3>
+      <div class="info-row">
+        <span class="label">Monday – Sunday</span>
+        <span class="value open">1:00 PM – 12:00 AM</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Current Status</span>
+        <span class="value closed">Closed · Opens 1 PM</span>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h3>Location</h3>
+      <div class="info-row">
+        <span class="label">Address</span>
+        <span class="value">2, Dar ul Rehmat East</span>
+      </div>
+      <div class="info-row">
+        <span class="label">City</span>
+        <span class="value">Chenab Nagar / Rabwah</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Postal Code</span>
+        <span class="value">35460</span>
+      </div>
+    </div>
+
+    <div class="map-box">
+      <strong>2, Dar ul Rehmat East, Rabwah 35460</strong>
+      <p>Tap to open in Google Maps</p>
+      <a href="https://maps.google.com/?q=Pizzeria+D+Cafe+Chenab+Nagar" target="_blank" class="btn-outline" style="font-size:12px; padding:8px 20px; margin-top:4px;">Open Maps →</a>
+    </div>
+  </div>
+
+  <div class="info-right">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title" style="font-size:40px; margin-bottom:32px;">CONTACT<br>US</h2>
+
+    <div class="info-block">
+      <h3>Call or WhatsApp</h3>
+      <a href="tel:03084382003" class="contact-item">
+        <div class="contact-icon">📞</div>
+        0308 438 2003
+      </a>
+      <a href="tel:03355557515" class="contact-item">
+        <div class="contact-icon">📞</div>
+        0335 555 7515
+      </a>
+      <a href="https://wa.me/923084382003" class="contact-item" target="_blank">
+        <div class="contact-icon">💬</div>
+        WhatsApp · wa.me/923084382003
+      </a>
+    </div>
+
+    <div class="info-block">
+      <h3>Follow Us</h3>
+      <p style="font-size:13px; color: rgba(255,245,230,0.5); margin-bottom:16px; line-height:1.6;">Stay updated with our latest deals, new items, and behind-the-scenes from the kitchen.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/pizzeriadcafe" target="_blank" class="social-btn">
+          📸 Instagram
+        </a>
+        <a href="https://www.facebook.com/pizzeriadcafe" target="_blank" class="social-btn">
+          👍 Facebook
+        </a>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h3>Price Range</h3>
+      <div class="info-row">
+        <span class="label">Per Person</span>
+        <span class="value">Rs 1 – 1,000</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Payment</span>
+        <span class="value">Cash · Easy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PIZZERIA <span>D</span> CAFE</div>
+  <ul class="footer-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2024 Pizzeria D Cafe · Rabwah, Pakistan · Railway Road</p>
+</footer>
+
+<script>
+  function showTab(tabId, btn) {
+    // Hide all content
+    document.querySelectorAll('.menu-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    // Show selected
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Scroll fade-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-card, .review-card, .special-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
